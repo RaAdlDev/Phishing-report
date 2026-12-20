@@ -43,6 +43,7 @@ On December 19, 2026, a suspected phishing site impersonating Estafeta was ident
 
 1. **Source Inspection:**
    - Reviewed the HTML markup of the cloned Estafeta page, identifying poorly constructed markup and embedded Chinese-language comments.
+   - The code had anti-analysis code, when trying to review the code, the system response was slow.
    - Observed Cloudflare's minified Web Analytics / RUM beacon (`js: "2026.10.1"`, posting to `/cdn-cgi/rum`). Classified as benign infrastructure telemetry rather than a malicious payload, though the site token can serve as pivot metadata if needed.
 
 2. **Network & DNS Reconnaissance (Kali Linux):**
@@ -56,10 +57,14 @@ On December 19, 2026, a suspected phishing site impersonating Estafeta was ident
 ## Remediation & Outcome
 
 - **Cloudflare Trust & Safety** restricted access to the reported URL(s), displaying the **Suspected Phishing** warning interstitial to visitors.
-- Cloudflare forwarded the abuse report to:
+<img width="1717" height="662" alt="image" src="https://github.com/user-attachments/assets/e395d21e-686a-4cfe-9792-150463663616" />
+- Cloudflare sent me a response via email where they forwarded the report to the host provider:
   - The website owner
   - **Tencent (`TENCENT-NET-AP-CN`)** via `abuse@tencent.com`
-- **Recommended Follow-up (Optional):** Submit the same IOC bundle directly to `abuse@tencent.com` and NameSilo's abuse desk to encourage origin suspension and domain hold, preventing re-hosting behind a different proxy.
+<img width="960" height="451" alt="image" src="https://github.com/user-attachments/assets/61f753d9-cb02-4a81-a827-e0a3dbc79350" />
+
+
+
 
 ---
 
